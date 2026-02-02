@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اشترك الآن - مقروء</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">تجاوز إلى المحتوى الرئيسي</a>
+  <header class="top-bar" role="banner">
+    <div class="logo">Maqroo | مقروء</div>
+    <nav aria-label="التنقل الرئيسي">
+      <ul class="nav-list">
+        <li><a href="/index.html">الرئيسية</a></li>
+        <li><a href="/upload.html">رفع المستند</a></li>
+        <li><a href="/player.html">مشغل الصوت</a></li>
+        <li><a href="/about.html">عن المشروع</a></li>
+        <li><a class="btn btn-ghost" href="/subscribe.html" aria-current="page">اشترك الآن</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="card form-card" aria-labelledby="subscribe-title">
+      <div>
+        <p class="eyebrow">نموذج اشتراك أولي (MVP)</p>
+        <h1 id="subscribe-title">اشترك لتجربة مقروء</h1>
+        <p class="lede">النموذج لا يرسل بيانات فعلية. استخدمه كمعاينة لتدفق الاشتراك وخطة التسعير المستقبلية.</p>
+      </div>
+      <form id="subscribe-form" aria-describedby="subscribe-help">
+        <label class="label" for="full-name">الاسم الكامل</label>
+        <input id="full-name" name="fullName" type="text" required />
+
+        <label class="label" for="email">البريد الإلكتروني</label>
+        <input id="email" name="email" type="email" required />
+
+        <label class="label" for="plan">الخطة</label>
+        <select id="plan" name="plan">
+          <option value="trial">تجربة 14 يوم</option>
+          <option value="pro">خطة برو</option>
+          <option value="team">خطة الفرق</option>
+        </select>
+
+        <p id="subscribe-help" class="help">لن يتم تخزين بياناتك. هذه واجهة تجريبية.</p>
+        <div class="actions">
+          <button class="btn" type="submit">إرسال</button>
+          <a class="btn btn-ghost" href="/index.html">عودة للرئيسية</a>
+        </div>
+        <div aria-live="polite" class="status" id="subscribe-status"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <p>الاشتراك هنا تجريبي. اربطه ببوابة دفع وحسابات دخول لاحقاً.</p>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/subscribe.js"></script>
+</body>
+</html>

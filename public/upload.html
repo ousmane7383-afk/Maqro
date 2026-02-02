@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رفع المستند - مقروء</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">تجاوز إلى المحتوى الرئيسي</a>
+  <header class="top-bar" role="banner">
+    <div class="logo">Maqroo | مقروء</div>
+    <nav aria-label="التنقل الرئيسي">
+      <ul class="nav-list">
+        <li><a href="/index.html">الرئيسية</a></li>
+        <li><a href="/upload.html" aria-current="page">رفع المستند</a></li>
+        <li><a href="/player.html">مشغل الصوت</a></li>
+        <li><a href="/about.html">عن المشروع</a></li>
+        <li><a class="btn btn-ghost" href="/subscribe.html">اشترك الآن</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="card form-card" aria-labelledby="upload-title">
+      <div>
+        <p class="eyebrow">يدعم PDF / DOCX / PNG / JPG</p>
+        <h1 id="upload-title">ارفع مستندك وابدأ التحويل</h1>
+        <p class="lede">سيتم حفظ الملف بشكل آمن في مجلد uploads/ محلياً. المعالجة الصوتية والـ OCR حالياً تجريبية ومهيأة للربط بخدمات حقيقية.</p>
+      </div>
+      <form id="upload-form" aria-describedby="upload-help">
+        <label for="file" class="label">اختر ملف</label>
+        <input id="file" name="file" type="file" accept=".pdf,.docx,.png,.jpg,.jpeg" required />
+
+        <label for="note" class="label">ملاحظات (اختياري)</label>
+        <textarea id="note" name="note" rows="2" placeholder="اكتب ملخصاً يساعد القارئ"></textarea>
+
+        <p id="upload-help" class="help">يمكن التنقل بين الحقول باستخدام Tab. زر الإدخال يقوم بالرفع.</p>
+        <div class="actions">
+          <button type="submit" class="btn">رفع</button>
+          <a class="btn btn-ghost" href="/player.html">انتقل للمشغل</a>
+        </div>
+        <div aria-live="polite" id="upload-status" class="status" role="status"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <p>الملفات تبقى محلياً لأغراض العرض. استبدل الـ placeholders بخدمة تخزين/معالجة آمنة عند الإنتاج.</p>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/upload.js"></script>
+</body>
+</html>
