@@ -12,11 +12,10 @@
     <div class="logo">Maqroo | مقروء</div>
     <nav aria-label="التنقل الرئيسي">
       <ul class="nav-list">
-        <li><a href="/index.html">الرئيسية</a></li>
-        <li><a href="/upload.html">رفع المستند</a></li>
-        <li><a href="/player.html" aria-current="page">مشغل الصوت</a></li>
-        <li><a href="/about.html">عن المشروع</a></li>
-        <li><a class="btn btn-ghost" href="/subscribe.html">اشترك الآن</a></li>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="upload.html">رفع المستند</a></li>
+        <li><a href="player.html" aria-current="page">مشغل الصوت</a></li>
+        <li><a href="about.html">عن المشروع</a></li>
       </ul>
     </nav>
   </header>
@@ -25,25 +24,39 @@
     <section class="card" aria-labelledby="text-title">
       <h1 id="text-title">النص المراد قراءته</h1>
       <p class="help">يمكن لصق النص مباشرة أو تحميل آخر نص مستخرج من صفحة الرفع.</p>
-      <textarea id="play-text" rows="10" aria-label="منطقة النص">نص تجريبي: استخدم أزرار التشغيل والإيقاف للتحكم بالصوت. يمكن تعديل السرعة باستخدام شريط التمرير.</textarea>
+      <textarea id="play-text" rows="10" aria-label="منطقة النص">نص تجريبي: استخدم زر التشغيل/إيقاف المؤقت للتحكم بسرعة القراءة.</textarea>
       <div class="actions compact">
-        <button id="load-last" class="btn btn-ghost">تحميل آخر نص</button>
+        <button id="load-last" class="btn">تحميل آخر نص</button>
         <button id="clear-text" class="btn btn-ghost">مسح</button>
+      </div>
+      <div class="smart-reader" aria-live="polite">
+        <h2>القارئ الذكي</h2>
+        <label class="label" for="doc-type">نوع المستند</label>
+        <select id="doc-type" aria-label="تحديد نوع المستند">
+          <option value="auto">كشف تلقائي</option>
+          <option value="educational">تعليمي</option>
+          <option value="official">رسمي</option>
+          <option value="book">كتاب / مقال</option>
+          <option value="image">صورة (OCR)</option>
+        </select>
+        <div class="smart-result" id="mode-info">سيتم ضبط نمط القراءة تلقائياً.</div>
       </div>
     </section>
 
     <section class="card" aria-labelledby="controls-title">
-      <h2 id="controls-title">التحكم بالصوت (Speech Synthesis محلي)</h2>
+      <h2 id="controls-title">التحكم بالصوت (زرين رئيسيين)</h2>
       <div class="controls" role="group" aria-label="التحكم بالمشغل">
-        <button id="play-btn" class="btn">تشغيل</button>
-        <button id="pause-btn" class="btn btn-ghost">إيقاف مؤقت</button>
-        <button id="resume-btn" class="btn btn-ghost">استئناف</button>
+        <button id="play-toggle" class="btn">تشغيل / إيقاف مؤقت</button>
         <button id="stop-btn" class="btn btn-ghost">إيقاف</button>
       </div>
       <label for="rate" class="label">السرعة</label>
-      <input id="rate" type="range" min="0.8" max="1.6" step="0.1" value="1" aria-valuetext="1" />
+      <input id="rate" type="range" min="0.7" max="1.6" step="0.1" value="1" aria-valuetext="1" />
+      <div class="controls" role="group" aria-label="أدوات إضافية">
+        <button id="repeat-last" class="btn btn-ghost">إعادة آخر جملة</button>
+        <button id="summarize" class="btn btn-ghost">تلخيص صوتي</button>
+      </div>
       <div class="status" aria-live="polite" id="player-status">جاهز للتشغيل.</div>
-      <p class="help">اختصار لوحة المفاتيح: مسافة للتبديل بين تشغيل/إيقاف مؤقت، والسهمان اليمين/اليسار لتغيير السرعة.</p>
+      <p class="help">اختصارات: مسافة للتبديل تشغيل/إيقاف مؤقت، سهم يمين/يسار لتغيير السرعة، حرف R لإعادة آخر جملة.</p>
     </section>
   </main>
 
@@ -51,7 +64,7 @@
     <p>المشغل يستخدم Web Speech API مؤقتاً. اربط أي مزود TTS عربي عبر endpoint /api/tts.</p>
   </footer>
 
-  <script src="/js/main.js"></script>
-  <script src="/js/player.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/player.js"></script>
 </body>
 </html>
