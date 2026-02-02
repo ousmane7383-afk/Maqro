@@ -29,4 +29,13 @@
       document.body.classList.add('using-tab');
     }
   });
+
+  // Allow Enter/Space activation on mega buttons (role="link").
+  document.addEventListener('keydown', (evt) => {
+    if (!evt.target.classList?.contains('mega-btn')) return;
+    if (evt.key === 'Enter' || evt.key === ' ') {
+      evt.preventDefault();
+      evt.target.click();
+    }
+  });
 })();
